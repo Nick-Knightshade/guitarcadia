@@ -1478,7 +1478,15 @@
      "src": "guitar_beginner.png",
      "name": "Beginner guitar"
     }
-   ]
+   ],
+   "icon": {
+    "x": 6,
+    "y": 182,
+    "role": "static",
+    "opacity": 1.0,
+    "blend": "normal",
+    "src": "guitar_beginner_icon.png"
+   }
   }
  }
 }

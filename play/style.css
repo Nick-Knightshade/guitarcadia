@@ -117,3 +117,48 @@ input{background:#fff8e6;color:var(--ink);border-color:var(--gold);user-select:t
   .choices button{min-height:40px;font-size:15px;padding:0 12px}.speaker{font-size:19px;top:-17px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* handedness picker */
+.swatches.hands{grid-template-columns:1fr 1fr;gap:12px}
+.handpick{min-height:84px;background:#fff8e6;color:var(--ink);border-color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.handpick span{font-weight:600;font-size:14px;opacity:.8}
+.handpick:hover{background:#fff3cf}
+.handpick[aria-pressed=true]{border-color:var(--crimson-glow);box-shadow:0 0 0 3px var(--crimson-glow)}
+/* windows opened from the menu */
+.win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,94vw);max-height:90vh;display:flex;flex-direction:column;padding:14px 18px 16px;z-index:5}
+.whead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.whead h2{margin:0;font:400 clamp(26px,3vw,36px)/1 Bangers,cursive;letter-spacing:1.5px;color:var(--crimson-deep)}
+.whead button{min-width:44px;padding:0}
+.wbody{overflow:auto;min-height:0}
+.note-line{margin:10px 2px 0;font-weight:600;font-size:15px;opacity:.85}
+.charwin{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:18px;align-items:center}
+.charpic{background:radial-gradient(ellipse 26% 5% at var(--fx,36%) 93%,rgba(60,35,10,.28) 0 98%,transparent 100%),#fff8e6;border:3px solid var(--gold);border-radius:16px;aspect-ratio:450/660;display:flex}
+.charpic canvas{width:100%;height:100%}
+.charinfo h3{margin:0 0 6px;font:400 34px/1 Bangers,cursive;letter-spacing:1.5px}
+.charinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}
+.charinfo dt{font-weight:800;opacity:.7}.charinfo dd{margin:0;font-weight:700}
+.charinfo .row{display:flex;flex-wrap:wrap;gap:8px}
+.skillbook{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.skill{display:flex;gap:10px;align-items:center;background:#fff8e6;border:3px solid var(--gold);border-radius:14px;padding:6px 10px}
+.skill>div{flex:1}
+.skill .badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff8e6;display:grid;place-items:center;font:400 24px Bangers,cursive;border:3px solid var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.skill b{display:block;line-height:1.1}
+.skill .bar{height:10px;border-radius:6px;background:rgba(58,36,21,.15);overflow:hidden;margin:3px 0 1px}
+.skill .bar i{display:block;height:100%;background:var(--c);min-width:3px}
+.skill small{font-weight:600;opacity:.75;font-size:13px}
+.inv{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cell{position:relative;aspect-ratio:1;min-height:0;padding:4px;border-radius:12px;background:#fff8e6;border:3px solid rgba(58,36,21,.25);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.cell.empty{background:rgba(255,248,230,.45);border-style:dashed}
+.cell .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.cell .pic canvas{max-width:100%;max-height:100%}
+.cell .label{font-size:11px;line-height:1.1;font-weight:700;text-align:center}
+.cell.equipped{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-bright),inset 0 0 14px rgba(244,207,122,.9);background:#fff3cf}
+.cell .e{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:6px;background:var(--gold);border:2px solid var(--ink);font:400 14px/16px Bangers,cursive;text-align:center;color:var(--ink)}
+@media (max-height:520px){
+  .win{padding:8px 12px 10px}.whead{margin-bottom:4px}
+  .charwin{grid-template-columns:130px 1fr;gap:12px}.charinfo h3{font-size:26px}.charinfo dl{font-size:14px;margin-bottom:8px}
+  .skillbook{gap:5px 10px}.skill{padding:2px 8px;gap:8px}.skill .badge{width:32px;height:32px;font-size:18px;border-width:2px}
+  .skill>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}.skill .bar{grid-column:1/-1;order:3;margin:2px 0 3px}.skill b{font-size:15px}.skill small{font-size:11.5px;text-align:right}
+  .inv{grid-template-columns:repeat(8,1fr);gap:5px}.cell .label{display:none}.inv .cell{max-height:74px}
+  .note-line{font-size:13px;margin-top:6px}
+}

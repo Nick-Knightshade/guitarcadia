@@ -1,4 +1,4 @@
-import { loadAvatarParts, renderAvatar, defaultLook, randomLook, PALETTES, hairStyles } from './avatar.js';
+import { loadAvatarParts, renderAvatar, renderItem, footX, defaultLook, randomLook, PALETTES, hairStyles } from './avatar.js';
 import { buildMap, sortDepth, walkable, SPOTS, el } from './village.js';
 import { strum, blip, chime, unlockAudio, setSound, soundOn } from './audio.js';
 
@@ -32,7 +32,7 @@ $('newchar').onclick = () => { unlockAudio(); blip(); save = { sound: save.sound
 /* ------------------------------------------------------------ 2. creator */
 const TABS = [
   ['skin', 'Skin'], ['eyes', 'Eyes'], ['hairStyle', 'Hair style'], ['hair', 'Hair colour'],
-  ['top', 'T-shirt'], ['legs', 'Jeans'], ['feet', 'Sneakers']
+  ['top', 'T-shirt'], ['legs', 'Jeans'], ['feet', 'Sneakers'], ['hand', 'Handedness']
 ];
 let look = null, tab = 'skin', fromGame = false, previewToken = 0;
 const thumbCache = new Map();
@@ -51,7 +51,13 @@ async function creator({ fresh = false, editing = false } = {}) {
 function creatorTabs() {
   $('cTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
   const box = $('cSwatches');
-  if (tab === 'hairStyle') {
+  if (tab === 'hand') {
+    box.className = 'swatches hands';
+    const cur = look.hand || 'right';
+    box.innerHTML = [['right', 'Right-handed', 'Headstock on the right'], ['left', 'Left-handed', 'Headstock on the left']]
+      .map(([v, t, d]) => `<button class="handpick" data-v="${v}" aria-pressed="${cur === v}"><b>${t}</b><span>${d}</span></button>`).join('');
+    box.querySelectorAll('.handpick').forEach(b => b.onclick = () => pick('hand', b.dataset.v));
+  } else if (tab === 'hairStyle') {
     box.className = 'swatches styles';
     const styles = hairStyles();
     box.innerHTML = styles.map(s => `<button class="style" data-v="${s}" aria-pressed="${look.hairStyle === s}"><span>${s.slice(5)}</span></button>`).join('');
@@ -85,13 +91,24 @@ async function preview() {
   const c = await renderAvatar(look);
   if (t !== previewToken) return;
   $('cPreview').replaceChildren(c);
+  placePodium();
 }
-$('cRandom').onclick = () => { look = randomLook(); blip(); creatorTabs(); preview(); };
+// keep the floor shadow under the feet, not under body plus guitar
+function placePodium() {
+  const c = $('cPreview').querySelector('canvas'), pod = document.querySelector('.podium');
+  if (!c || !pod || !look) return;
+  const r = c.getBoundingClientRect(), pr = pod.offsetParent.getBoundingClientRect();
+  if (!r.width) return requestAnimationFrame(placePodium);
+  const w = r.width * 0.62;
+  Object.assign(pod.style, { width: w + 'px', left: (r.left - pr.left + footX(look) * r.width - w / 2) + 'px' });
+}
+addEventListener('resize', placePodium);
+$('cRandom').onclick = () => { look = { ...randomLook(), hand: look.hand || 'right' }; blip(); creatorTabs(); preview(); };
 $('cDone').onclick = () => {
   save.look = look;
   save.name = ($('cName').value.trim() || 'Guitarcadian').slice(0, 16);
   store(); chime();
-  if (fromGame) return game();
+  if (fromGame) return game().then(() => openWindow('character'));
   cutscene();
 };
 
@@ -128,21 +145,21 @@ function svgPoint(e) {
 const persp = y => 0.5 + 0.14 * Math.max(0, Math.min(1, (y - 400) / 650));
 
 async function makeActor(lk, x, y, { id, npc } = {}) {
-  const [front, right] = await Promise.all([renderAvatar(lk, { gaze: 0, scale: 0.6 }), renderAvatar(lk, { gaze: 1, scale: 0.6 })]);
+  const [front, right, left] = await Promise.all([-0, 1, -1].map(g => renderAvatar(lk, { gaze: g, scale: 0.6 })));
   const w = front.width, h = front.height;
   const g = el('g', { class: 'actor' }, depthG);
   if (npc) { g.dataset.npc = npc; g.setAttribute('role', 'button'); }
-  el('ellipse', { cx: 0, cy: -4, rx: w * 0.3, ry: 22, fill: 'rgba(60,35,10,.28)' }, g);
+  const shadow = el('ellipse', { cx: (footX(lk) - 0.5) * w, cy: -2, rx: w * 0.27, ry: 20, fill: 'rgba(60,35,10,.28)' }, g);
   const body = el('g', {}, g);
   const image = el('image', { href: front.toDataURL(), x: -w / 2, y: -h + 6, width: w, height: h }, body);
-  const a = { g, body, image, x, y, tx: x, ty: y, w, h, front: image.getAttribute('href'), right: right.toDataURL(), facing: 'front', moving: false, seed: Math.random() * 6, onArrive: null, sleep: false, alpha: 1 };
+  const a = { g, body, image, shadow, x, y, tx: x, ty: y, w, h, front: image.getAttribute('href'), right: right.toDataURL(), left: left.toDataURL(), facing: 'front', moving: false, seed: Math.random() * 6, onArrive: null, sleep: false, alpha: 1 };
   actors.push(a);
   return a;
 }
 function setFacing(a, f) {
   if (a.facing === f) return;
   a.facing = f;
-  a.image.setAttribute('href', f === 'front' ? a.front : a.right);
+  a.image.setAttribute('href', a[f]);
 }
 
 function frame(t) {
@@ -162,13 +179,17 @@ function frame(t) {
         if (a.moving) { if (Math.abs(dx) > 4) setFacing(a, dx > 0 ? 'right' : 'left'); a.x = nx; a.y = ny; }
       }
     }
-    const s = persp(a.y) * (a.facing === 'left' ? -1 : 1), ph = now + a.seed;
+    const s = persp(a.y), ph = now + a.seed;
     let inner;
     if (a.sleep) inner = `translate(${-a.h * 0.12} -24) rotate(90)`;
     else if (a === player && now < emoteUntil) inner = `translate(0 ${-Math.abs(Math.sin(ph * 14)) * 14}) rotate(${Math.sin(ph * 18) * 7})`;
-    else if (a.moving) inner = `translate(0 ${-Math.abs(Math.sin(ph * 11)) * 12}) rotate(${Math.sin(ph * 11) * 2.5})`;
+    else if (a.moving) {
+      // a step on every bump, leaning into each step, with a little squash on landing
+      const st = Math.sin(ph * 10), lean = a.facing === 'left' ? -2 : a.facing === 'right' ? 2 : 0;
+      inner = `translate(${st * 6} ${-Math.abs(st) * 20}) rotate(${st * 6 + lean}) scale(${1 + (1 - Math.abs(st)) * 0.03} ${1 - (1 - Math.abs(st)) * 0.04})`;
+    }
     else inner = `scale(1 ${1 + Math.sin(ph * 2.4) * 0.015})`;
-    a.g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${s} ${Math.abs(s)})`);
+    a.g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${s})`);
     a.body.setAttribute('transform', inner);
     a.g.setAttribute('opacity', a.alpha);
     a.g.dataset.y = a.y;
@@ -212,7 +233,7 @@ function say(name, text, choices = []) {
 }
 
 /* ------------------------------------------------------------ village */
-const SAILOR = { ...defaultLook(), skin: '#c79465', eyes: '#3b6fb6', hairStyle: 'hair:Buzzcut', hair: '#8a8a96', topStyle: 'top:Striped Jersey', top: '#2f5fa8', legs: '#2a2f3a', feet: '#3a3d44', extras: ['facial:Medium Beard', 'head:Cap'], c1: '#2a3a6a', c2: '#e9e4d8' };
+const SAILOR = { ...defaultLook(), skin: '#c79465', eyes: '#3b6fb6', hairStyle: 'hair:Buzzcut', hair: '#8a8a96', topStyle: 'top:Striped Jersey', top: '#2f5fa8', legs: '#2a2f3a', feet: '#3a3d44', extras: ['facial:Medium Beard', 'head:Cap'], c1: '#2a3a6a', c2: '#e9e4d8', guitar: false };
 const MASTER = { ...defaultLook(), skin: '#dcb084', eyes: '#6b4a2b', hairStyle: 'hair:Long Wavy', hair: '#c9c9c9', topStyle: 'top:Striped Golf Shirt', top: '#8c5a3a', legsStyle: 'legs:Summer Shorts', legs: '#2f5a3a', feet: '#e8823a', extras: ['facial:Medium Beard', 'eyewear:Round Specs'] };
 
 // placeholder lines for spots the design doc leaves for later versions
@@ -315,7 +336,8 @@ map.addEventListener('pointerdown', async e => {
 $('menuBtn').onclick = () => { $('menu').hidden = !$('menu').hidden; $('mSound').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); };
 $('mClose').onclick = () => { $('menu').hidden = true; };
 $('mSound').onclick = () => { setSound(!soundOn); save.sound = soundOn; store(); $('mSound').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); };
-$('mEdit').onclick = () => { $('menu').hidden = true; creator({ editing: true }); };
+document.querySelectorAll('[data-win]').forEach(b => b.onclick = () => { $('menu').hidden = true; blip(); openWindow(b.dataset.win); });
+$('wClose').onclick = () => { $('win').hidden = true; busy = false; blip(); };
 $('mRestart').onclick = () => {
   const b = $('mRestart');
   if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to restart'; return; }
@@ -324,3 +346,74 @@ $('mRestart').onclick = () => {
 };
 
 title();
+
+/* ------------------------------------------------------------ character, skill book, inventory */
+const SKILLS = [
+  ['chords', 'Chords', '#e2454f'], ['arpeggios', 'Arpeggios', '#5b6fe0'], ['scales', 'Scales', '#4fa968'],
+  ['lead', 'Lead', '#57c7dd'], ['theory', 'Theory', '#949494'], ['songs', 'Songs', '#e8c93a'],
+  ['singing', 'Singing', '#e08a3a'], ['technique', 'Technique', '#9b5de0'], ['songwriting', 'Songwriting', '#d4af37'],
+  ['production', 'Production', '#2f6b3a']
+];
+const MAX_LEVEL = 60;
+// XP to go from level n to n+1 grows gently: 100, 150, 200, ...
+export function levelFor(xp) {
+  let lv = 1, need = 100;
+  while (xp >= need && lv < MAX_LEVEL) { xp -= need; lv++; need = 50 + lv * 50; }
+  return { lv, into: xp, need };
+}
+// Everyone starts with the same four things, all worn.
+const STARTER = [
+  { key: 'top:T-Shirt', slot: 'topStyle', name: 'Guitarcadia Tee', colour: 'top' },
+  { key: 'legs:Skinny Jeans', slot: 'legsStyle', name: 'Jeans', colour: 'legs' },
+  { key: 'feet:Sneakers copy 7', slot: 'feetStyle', name: 'Sneakers', colour: 'feet' },
+  { key: 'guitar:beginner', slot: 'guitar', name: 'Scratched Beginner Guitar' }
+];
+const owned = () => save.items || (save.items = STARTER.map(i => i.key));
+const isEquipped = it => it.slot === 'guitar' ? save.look.guitar !== false : save.look[it.slot] === it.key;
+
+async function openWindow(which) {
+  busy = true;
+  const body = $('wBody');
+  $('win').hidden = false; $('win').dataset.kind = which;
+  body.innerHTML = '';
+  if (which === 'character') {
+    $('wTitle').textContent = 'Character';
+    const xp = save.xp || {};
+    const total = SKILLS.reduce((n, [k]) => n + levelFor(xp[k] || 0).lv, 0);
+    body.innerHTML = `<div class="charwin"><div class="charpic" id="wPic" style="--fx:${(footX(save.look) * 100).toFixed(1)}%"></div><div class="charinfo">
+      <h3>${esc(save.name || 'Guitarcadian')}</h3>
+      <dl><dt>Home</dt><dd>Beginner's Isle</dd><dt>Plays</dt><dd>${save.look.hand === 'left' ? 'Left-handed' : 'Right-handed'}</dd>
+      <dt>Total level</dt><dd>${total}</dd><dt>Wearing</dt><dd>${STARTER.filter(isEquipped).map(i => i.name).join(', ')}</dd></dl>
+      <div class="row"><button id="wLook">Change my look</button><button class="ghost" data-go="skills">Skill Book</button><button class="ghost" data-go="inventory">Inventory</button></div></div></div>`;
+    renderAvatar(save.look).then(c => $('wPic') && $('wPic').replaceChildren(c));
+    $('wLook').onclick = () => { $('win').hidden = true; busy = false; creator({ editing: true }); };
+  } else if (which === 'skills') {
+    $('wTitle').textContent = 'Skill Book';
+    const xp = save.xp || {};
+    body.innerHTML = `<div class="skillbook">${SKILLS.map(([k, n, c]) => {
+      const L = levelFor(xp[k] || 0);
+      return `<div class="skill" style="--c:${c}"><span class="badge">${L.lv}</span><div><b>${n}</b>
+        <div class="bar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div>
+        <small>${L.lv >= MAX_LEVEL ? 'Max level' : `${L.into} / ${L.need} XP to level ${L.lv + 1}`}</small></div></div>`;
+    }).join('')}</div><p class="note-line">Finish activities to earn XP in each skill. Your first activities arrive with the Island Master's training quests.</p>`;
+  } else if (which === 'inventory') {
+    $('wTitle').textContent = 'Inventory';
+    const items = owned().map(k => STARTER.find(i => i.key === k)).filter(Boolean);
+    const cells = 16;
+    body.innerHTML = `<div class="inv">${Array.from({ length: cells }, (_, i) => {
+      const it = items[i];
+      if (!it) return '<div class="cell empty"></div>';
+      return `<button class="cell${isEquipped(it) ? ' equipped' : ''}" data-i="${i}" title="${it.name}"><span class="pic"></span><span class="label">${it.name}</span>${isEquipped(it) ? '<span class="e">E</span>' : ''}</button>`;
+    }).join('')}</div><p class="note-line" id="wInfo">Everything you own lives here. A gold frame with an E means it's equipped.</p>`;
+    items.forEach(async (it, i) => {
+      const c = await renderItem(save.look, it.key, 120);
+      body.querySelector(`[data-i="${i}"] .pic`)?.replaceChildren(c);
+    });
+    body.querySelectorAll('.cell[data-i]').forEach(b => b.onclick = () => {
+      const it = items[+b.dataset.i]; blip();
+      $('wInfo').textContent = `${it.name}: ${isEquipped(it) ? 'equipped' : 'in your bag'}. Swapping gear opens up once you find new items.`;
+    });
+  }
+  body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { blip(); openWindow(b.dataset.go); });
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

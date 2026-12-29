@@ -20,7 +20,7 @@ export function defaultLook() {
     skin: '#f3dcc0', eyes: '#3b6fb6', hairStyle: 'hair:Swish', hair: '#6b4423',
     top: '#3aa7c9', legs: '#2a3f7a', feet: '#d8433f',
     topStyle: 'top:T-Shirt', legsStyle: 'legs:Skinny Jeans', feetStyle: 'feet:Sneakers copy 7',
-    extras: [], c1: '#2a3a6a', c2: '#e9e4d8', guitar: true
+    extras: [], c1: '#2a3a6a', c2: '#e9e4d8', guitar: true, hand: 'right'
   };
 }
 
@@ -81,13 +81,46 @@ async function drawItem(ctx, key, look, opts) {
   }
 }
 
-// gaze: -1 left, 0 forward, 1 right
+// Where the feet sit across the canvas (0..1), so shadows line up under them
+// rather than under the middle of body plus guitar.
+export function footX(look) {
+  const f = manifest.items[look.feetStyle] || manifest.items['feet:Sneakers copy 7'];
+  const L = f.layers[f.layers.length - 1];
+  const x = (L.x + 105) / manifest.size[0];
+  return look.hand === 'left' ? 1 - x : x;
+}
+
+// One item on its own, trimmed and fitted into a square, for inventory cells.
+export async function renderItem(look, key, size = 96) {
+  await loadAvatarParts();
+  const item = manifest.items[key];
+  const [w, h] = manifest.size;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  if (item.icon) ctx.drawImage(await img(item.icon.src), item.icon.x, item.icon.y);
+  else await drawItem(ctx, key, look, { gaze: 0 });
+  const d = ctx.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  const out = document.createElement('canvas'); out.width = out.height = size;
+  if (x1 < x0) return out;
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1, k = (size * 0.86) / Math.max(bw, bh);
+  const o = out.getContext('2d'); o.imageSmoothingQuality = 'high';
+  o.drawImage(c, x0, y0, bw, bh, (size - bw * k) / 2, (size - bh * k) / 2, bw * k, bh * k);
+  return out;
+}
+
+// gaze: -1 left, 0 forward, 1 right. A left-handed look is drawn mirrored,
+// headstock on the left.
 export async function renderAvatar(look, { gaze = 0, scale = 1 } = {}) {
   await loadAvatarParts();
   const [w, h] = manifest.size;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d');
-  const o = { gaze: gaze * 6 };
+  const left = look.hand === 'left';
+  const o = { gaze: (left ? -gaze : gaze) * 6 };
   await drawItem(ctx, 'body', look, o);
   await drawItem(ctx, look.legsStyle, look, o);
   await drawItem(ctx, look.feetStyle, look, o);
@@ -97,8 +130,10 @@ export async function renderAvatar(look, { gaze = 0, scale = 1 } = {}) {
   for (const e of (look.extras || []).filter(k => k.startsWith('head:'))) await drawItem(ctx, e, look, o);
   if (look.guitar !== false) await drawItem(ctx, 'guitar:beginner', look, o);
   await drawItem(ctx, 'hands', look, o);
-  if (scale === 1) return c;
+  if (scale === 1 && !left) return c;
   const s = document.createElement('canvas'); s.width = Math.round(w * scale); s.height = Math.round(h * scale);
-  const sx = s.getContext('2d'); sx.imageSmoothingQuality = 'high'; sx.drawImage(c, 0, 0, s.width, s.height);
+  const sx = s.getContext('2d'); sx.imageSmoothingQuality = 'high';
+  if (left) { sx.translate(s.width, 0); sx.scale(-1, 1); }
+  sx.drawImage(c, 0, 0, s.width, s.height);
   return s;
 }

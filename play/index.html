@@ -65,10 +65,16 @@
   </div>
   <div class="hint" id="hint" hidden></div>
   <div class="menu panel" id="menu" hidden>
-    <button id="mEdit">Change my look</button>
+    <button data-win="character">Character</button>
+    <button data-win="skills">Skill Book</button>
+    <button data-win="inventory">Inventory</button>
     <button id="mSound">Sound: on</button>
     <button id="mRestart" class="ghost">Restart the story</button>
     <button id="mClose" class="ghost">Close</button>
+  </div>
+  <div class="win panel" id="win" role="dialog" aria-labelledby="wTitle" hidden>
+    <div class="whead"><h2 id="wTitle"></h2><button class="ghost" id="wClose" aria-label="Close">✕</button></div>
+    <div class="wbody" id="wBody"></div>
   </div>
   <div class="dialog" id="dialog" hidden>
     <div class="speaker" id="dName"></div>
