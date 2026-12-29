@@ -1,7 +1,9 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
-import { SUPABASE_URL, SUPABASE_KEY, ASSET_ROOT } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, ASSET_ROOT, TEST_MODE } from './config.js';
 
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const demo = TEST_MODE ? await import('./demo.js') : null;
+const sb = TEST_MODE
+  ? demo.createDemoClient()
+  : (await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm')).createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const view = $('view');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -15,7 +17,22 @@ const GOOGLE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4
 
 /* ------------------------------------------------------------ gate screens */
 
+function showTestLogin() {
+  $('top').hidden = true;
+  view.innerHTML = `<div class="center"><div class="panel gate">
+    <img src="../assets/shared/logo.png" alt="Guitarcadia">
+    <h2>Guitarcadia test mode</h2>
+    <p>Pick who to be. Everything here is sample data saved only in this browser, so try anything.</p>
+    <div style="display:grid;gap:10px">${demo.DEMO_ACCOUNTS.map(a => `<button data-e="${esc(a.email)}">${esc(a.label)}</button>`).join('')}</div>
+    <p><button class="ghost small" id="reset">Reset test data</button></p>
+    <p class="msg" id="lm"></p>
+  </div></div>`;
+  view.querySelectorAll('[data-e]').forEach(b => b.onclick = () => sb.auth.signInWithOAuth({ provider: 'demo', options: { email: b.dataset.e } }));
+  $('reset').onclick = () => { demo.resetDemo(); $('lm').textContent = 'Test data reset to the starting sample.'; };
+}
+
 function showLogin(note = '') {
+  if (TEST_MODE) return showTestLogin();
   $('top').hidden = true;
   view.innerHTML = `<div class="center"><div class="panel gate">
     <img src="../assets/shared/logo.png" alt="Guitarcadia">
@@ -53,6 +70,7 @@ function nav(active) {
   if (me.role === 'teacher') links.push(['#teacher', 'Teacher', 'teacher']);
   $('nav').innerHTML = links.map(([h, t, k]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${t}</a>`).join('');
   $('top').hidden = false;
+  if (TEST_MODE && !$('tbadge')) $('nav').insertAdjacentHTML('beforebegin', '<span id="tbadge" class="pill offp">Test mode</span>');
 }
 
 async function route() {
