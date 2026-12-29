@@ -1,0 +1,1484 @@
+{
+ "size": [
+  450,
+  660
+ ],
+ "scale": 0.75,
+ "items": {
+  "body": {
+   "cat": "body",
+   "layers": [
+    {
+     "x": 31,
+     "y": 49,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#f7f5d9",
+     "shade": "body_avatar-base_s.png",
+     "mask": "body_avatar-base_m.png",
+     "name": "Avatar Base",
+     "slot": "skin"
+    },
+    {
+     "x": 61,
+     "y": 59,
+     "role": "static",
+     "opacity": 0.502,
+     "blend": "multiply",
+     "src": "body_avatar-shading.png",
+     "name": "Avatar Shading"
+    },
+    {
+     "x": 31,
+     "y": 48,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "body_new-avatar-outlines.png",
+     "name": "New Avatar Outlines"
+    },
+    {
+     "x": 116,
+     "y": 113,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "face_base-colour.png",
+     "name": "Base Colour"
+    },
+    {
+     "x": 123,
+     "y": 113,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#373728",
+     "shade": "face_eye-detail-colour_s.png",
+     "mask": "face_eye-detail-colour_m.png",
+     "name": "Eye Detail Colour",
+     "slot": "eyes",
+     "eyes": true
+    },
+    {
+     "x": 93,
+     "y": 104,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "face_new-avatar-face.png",
+     "name": "New Avatar Face"
+    }
+   ]
+  },
+  "hands": {
+   "cat": "hands",
+   "layers": [
+    {
+     "x": 72,
+     "y": 229,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#f7f5d9",
+     "shade": "hands_s.png",
+     "mask": "hands_m.png",
+     "slot": "skin",
+     "name": "hands"
+    }
+   ]
+  },
+  "hair:Short Bob Hair": {
+   "cat": "hair",
+   "name": "Short Bob Hair",
+   "layers": [
+    {
+     "x": 90,
+     "y": 30,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#fdf8c7",
+     "shade": "hair_short-bob-hair_colour_s.png",
+     "mask": "hair_short-bob-hair_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 98,
+     "y": 54,
+     "role": "static",
+     "opacity": 0.502,
+     "blend": "normal",
+     "src": "hair_short-bob-hair_dark-roots.png",
+     "name": "Dark Roots"
+    },
+    {
+     "x": 90,
+     "y": 30,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_short-bob-hair_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Curly Bob": {
+   "cat": "hair",
+   "name": "Curly Bob",
+   "layers": [
+    {
+     "x": 53,
+     "y": 10,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#724f37",
+     "shade": "hair_curly-bob_colour_s.png",
+     "mask": "hair_curly-bob_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 53,
+     "y": 10,
+     "role": "static",
+     "opacity": 0.702,
+     "blend": "normal",
+     "src": "hair_curly-bob_dandb.png",
+     "name": "D&B"
+    },
+    {
+     "x": 49,
+     "y": 10,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_curly-bob_lines.png",
+     "name": "Lines"
+    },
+    {
+     "x": 95,
+     "y": 148,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_curly-bob_lines-copy.png",
+     "name": "Lines copy"
+    }
+   ]
+  },
+  "hair:Messy Fringe Wavy": {
+   "cat": "hair",
+   "name": "Messy Fringe Wavy",
+   "layers": [
+    {
+     "x": 44,
+     "y": 43,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#373619",
+     "shade": "hair_messy-fringe-wavy_colour_s.png",
+     "mask": "hair_messy-fringe-wavy_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 37,
+     "y": 43,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_messy-fringe-wavy_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Long Wavy": {
+   "cat": "hair",
+   "name": "Long Wavy",
+   "layers": [
+    {
+     "x": 44,
+     "y": 46,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_long-wavy_colour_s.png",
+     "mask": "hair_long-wavy_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 36,
+     "y": 45,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_long-wavy_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Long Straight Hair": {
+   "cat": "hair",
+   "name": "Long Straight Hair",
+   "layers": [
+    {
+     "x": 81,
+     "y": 22,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#6c443d",
+     "shade": "hair_long-straight-hair_colour_s.png",
+     "mask": "hair_long-straight-hair_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 81,
+     "y": 22,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_long-straight-hair_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Tied up": {
+   "cat": "hair",
+   "name": "Tied up",
+   "layers": [
+    {
+     "x": 94,
+     "y": 28,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_tied-up_base-colour_s.png",
+     "mask": "hair_tied-up_base-colour_m.png",
+     "slot": "hair",
+     "name": "Base Colour"
+    },
+    {
+     "x": 137,
+     "y": 36,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_tied-up_detail-colour.png",
+     "name": "Detail Colour"
+    },
+    {
+     "x": 90,
+     "y": 28,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_tied-up_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Fringe Long": {
+   "cat": "hair",
+   "name": "Fringe Long",
+   "layers": [
+    {
+     "x": 83,
+     "y": 37,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#191910",
+     "shade": "hair_fringe-long_colour_s.png",
+     "mask": "hair_fringe-long_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 82,
+     "y": 37,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_fringe-long_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Short Fro": {
+   "cat": "hair",
+   "name": "Short Fro",
+   "layers": [
+    {
+     "x": 94,
+     "y": 26,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#191910",
+     "shade": "hair_short-fro_colour_s.png",
+     "mask": "hair_short-fro_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 93,
+     "y": 25,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_short-fro_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Buzzcut": {
+   "cat": "hair",
+   "name": "Buzzcut",
+   "layers": [
+    {
+     "x": 100,
+     "y": 47,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#191910",
+     "shade": "hair_buzzcut_colour_s.png",
+     "mask": "hair_buzzcut_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 99,
+     "y": 46,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_buzzcut_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:High Taper Fade": {
+   "cat": "hair",
+   "name": "High Taper Fade",
+   "layers": [
+    {
+     "x": 99,
+     "y": 40,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#1b1b11",
+     "shade": "hair_high-taper-fade_colour_s.png",
+     "mask": "hair_high-taper-fade_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 101,
+     "y": 40,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_high-taper-fade_frosted-tips.png",
+     "name": "Frosted Tips"
+    },
+    {
+     "x": 99,
+     "y": 40,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_high-taper-fade_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Flat Top": {
+   "cat": "hair",
+   "name": "Flat Top",
+   "layers": [
+    {
+     "x": 100,
+     "y": 29,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#11110b",
+     "shade": "hair_flat-top_colour_s.png",
+     "mask": "hair_flat-top_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 99,
+     "y": 29,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_flat-top_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Dread Fade": {
+   "cat": "hair",
+   "name": "Dread Fade",
+   "layers": [
+    {
+     "x": 80,
+     "y": 27,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#11110b",
+     "shade": "hair_dread-fade_colour_s.png",
+     "mask": "hair_dread-fade_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 79,
+     "y": 26,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_dread-fade_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Dreads": {
+   "cat": "hair",
+   "name": "Dreads",
+   "layers": [
+    {
+     "x": 81,
+     "y": 38,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#11110b",
+     "shade": "hair_dreads_colour_s.png",
+     "mask": "hair_dreads_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 80,
+     "y": 37,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_dreads_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Curly": {
+   "cat": "hair",
+   "name": "Curly",
+   "layers": [
+    {
+     "x": 76,
+     "y": 24,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#383719",
+     "shade": "hair_curly_colour_s.png",
+     "mask": "hair_curly_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 75,
+     "y": 24,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_curly_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Middle Part": {
+   "cat": "hair",
+   "name": "Middle Part",
+   "layers": [
+    {
+     "x": 69,
+     "y": 31,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#494830",
+     "shade": "hair_middle-part_colour_s.png",
+     "mask": "hair_middle-part_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 68,
+     "y": 30,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_middle-part_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Swish": {
+   "cat": "hair",
+   "name": "Swish",
+   "layers": [
+    {
+     "x": 98,
+     "y": 29,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_swish_colour_s.png",
+     "mask": "hair_swish_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 97,
+     "y": 21,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_swish_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Emo": {
+   "cat": "hair",
+   "name": "Emo",
+   "layers": [
+    {
+     "x": 86,
+     "y": 30,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_emo_colour_s.png",
+     "mask": "hair_emo_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 84,
+     "y": 28,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_emo_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Short Cowlick": {
+   "cat": "hair",
+   "name": "Short Cowlick",
+   "layers": [
+    {
+     "x": 97,
+     "y": 44,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#43421b",
+     "shade": "hair_short-cowlick_colour_s.png",
+     "mask": "hair_short-cowlick_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 96,
+     "y": 41,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_short-cowlick_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Short Spikes": {
+   "cat": "hair",
+   "name": "Short Spikes",
+   "layers": [
+    {
+     "x": 81,
+     "y": 25,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_short-spikes_base-colour_s.png",
+     "mask": "hair_short-spikes_base-colour_m.png",
+     "slot": "hair",
+     "name": "Base colour"
+    },
+    {
+     "x": 79,
+     "y": 20,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_short-spikes_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Short with Fringe": {
+   "cat": "hair",
+   "name": "Short with Fringe",
+   "layers": [
+    {
+     "x": 95,
+     "y": 35,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_short-with-fringe_colour_s.png",
+     "mask": "hair_short-with-fringe_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 94,
+     "y": 34,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_short-with-fringe_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "hair:Mushcut": {
+   "cat": "hair",
+   "name": "Mushcut",
+   "layers": [
+    {
+     "x": 89,
+     "y": 20,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#353419",
+     "shade": "hair_mushcut_colour_s.png",
+     "mask": "hair_mushcut_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 88,
+     "y": 19,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "hair_mushcut_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "top:T-Shirt": {
+   "cat": "top",
+   "name": "T-Shirt",
+   "layers": [
+    {
+     "x": 53,
+     "y": 199,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#c2c2c2",
+     "shade": "top_t-shirt_base-colour_s.png",
+     "mask": "top_t-shirt_base-colour_m.png",
+     "slot": "top",
+     "name": "Base Colour"
+    },
+    {
+     "x": 112,
+     "y": 235,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_t-shirt_guitarcadia-2.0_logo-(no-background)-copy.png",
+     "name": "Guitarcadia 2.0_Logo (No Background) copy"
+    },
+    {
+     "x": 52,
+     "y": 196,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_t-shirt_t-shirt-outlines.png",
+     "name": "T-Shirt Outlines"
+    }
+   ]
+  },
+  "top:Soccer T-shirt": {
+   "cat": "top",
+   "name": "Soccer T-shirt",
+   "layers": [
+    {
+     "x": 61,
+     "y": 201,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#f3f3f3",
+     "shade": "top_soccer-t-shirt_colour-1_s.png",
+     "mask": "top_soccer-t-shirt_colour-1_m.png",
+     "slot": "top",
+     "name": "Colour 1"
+    },
+    {
+     "x": 60,
+     "y": 257,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_soccer-t-shirt_colour-2.png",
+     "name": "Colour 2"
+    },
+    {
+     "x": 69,
+     "y": 212,
+     "role": "static",
+     "opacity": 0.502,
+     "blend": "normal",
+     "src": "top_soccer-t-shirt_pattern.png",
+     "name": "pATTERN"
+    },
+    {
+     "x": 114,
+     "y": 234,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_soccer-t-shirt_logo-1.png",
+     "name": "Logo 1"
+    },
+    {
+     "x": 124,
+     "y": 267,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_soccer-t-shirt_text.png",
+     "name": "Text"
+    },
+    {
+     "x": 58,
+     "y": 199,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_soccer-t-shirt_t-shirt-outlines.png",
+     "name": "T-Shirt Outlines"
+    }
+   ]
+  },
+  "top:One Shoulder Crop": {
+   "cat": "top",
+   "name": "One Shoulder Crop",
+   "layers": [
+    {
+     "x": 42,
+     "y": 208,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#9948a5",
+     "shade": "top_one-shoulder-crop_colour_s.png",
+     "mask": "top_one-shoulder-crop_colour_m.png",
+     "slot": "top",
+     "name": "Colour"
+    },
+    {
+     "x": 120,
+     "y": 233,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_one-shoulder-crop_guitarcadia-2.0_logo-(no-background).png",
+     "name": "Guitarcadia 2.0_Logo (No Background)"
+    },
+    {
+     "x": 41,
+     "y": 208,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_one-shoulder-crop_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "top:Striped Jersey": {
+   "cat": "top",
+   "name": "Striped Jersey",
+   "layers": [
+    {
+     "x": 22,
+     "y": 211,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#840117",
+     "shade": "top_striped-jersey_base-colour_s.png",
+     "mask": "top_striped-jersey_base-colour_m.png",
+     "slot": "top",
+     "name": "Base Colour"
+    },
+    {
+     "x": 23,
+     "y": 210,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_striped-jersey_detail-colour.png",
+     "name": "Detail Colour"
+    },
+    {
+     "x": 22,
+     "y": 198,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_striped-jersey_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "top:Summer Top": {
+   "cat": "top",
+   "name": "Summer Top",
+   "layers": [
+    {
+     "x": 97,
+     "y": 203,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#7bd6ff",
+     "shade": "top_summer-top_colour_s.png",
+     "mask": "top_summer-top_colour_m.png",
+     "slot": "top",
+     "name": "Colour"
+    },
+    {
+     "x": 97,
+     "y": 203,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_summer-top_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "top:Striped Golf Shirt": {
+   "cat": "top",
+   "name": "Striped Golf Shirt",
+   "layers": [
+    {
+     "x": 52,
+     "y": 194,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#9da04d",
+     "shade": "top_striped-golf-shirt_colour_s.png",
+     "mask": "top_striped-golf-shirt_colour_m.png",
+     "slot": "top",
+     "name": "Colour"
+    },
+    {
+     "x": 54,
+     "y": 195,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_striped-golf-shirt_detail.png",
+     "name": "Detail"
+    },
+    {
+     "x": 51,
+     "y": 192,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "top_striped-golf-shirt_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "legs:Stockings": {
+   "cat": "legs",
+   "name": "Stockings",
+   "layers": [
+    {
+     "x": 91,
+     "y": 347,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#222339",
+     "shade": "legs_stockings_colour_s.png",
+     "mask": "legs_stockings_colour_m.png",
+     "slot": "legs",
+     "name": "Colour"
+    },
+    {
+     "x": 71,
+     "y": 340,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "legs_stockings_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "legs:Long Skirt": {
+   "cat": "legs",
+   "name": "Long Skirt",
+   "layers": [
+    {
+     "x": 87,
+     "y": 349,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#2b3d64",
+     "shade": "legs_long-skirt_colour_s.png",
+     "mask": "legs_long-skirt_colour_m.png",
+     "slot": "legs",
+     "name": "Colour"
+    },
+    {
+     "x": 87,
+     "y": 348,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "legs_long-skirt_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "legs:Skinny Jeans": {
+   "cat": "legs",
+   "name": "Skinny Jeans",
+   "layers": [
+    {
+     "x": 94,
+     "y": 348,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#640019",
+     "shade": "legs_skinny-jeans_base-colour_s.png",
+     "mask": "legs_skinny-jeans_base-colour_m.png",
+     "slot": "legs",
+     "name": "Base Colour"
+    },
+    {
+     "x": 97,
+     "y": 349,
+     "role": "static",
+     "opacity": 0.2,
+     "blend": "normal",
+     "src": "legs_skinny-jeans_jeans-pattern.png",
+     "name": "Jeans Pattern"
+    },
+    {
+     "x": 92,
+     "y": 339,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "legs_skinny-jeans_skinny-jeans-lines.png",
+     "name": "Skinny Jeans Lines"
+    }
+   ]
+  },
+  "legs:Denim Shorts": {
+   "cat": "legs",
+   "name": "Denim Shorts",
+   "layers": [
+    {
+     "x": 90,
+     "y": 352,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#4d5bd0",
+     "shade": "legs_denim-shorts_base-colour_s.png",
+     "mask": "legs_denim-shorts_base-colour_m.png",
+     "slot": "legs",
+     "name": "Base Colour"
+    },
+    {
+     "x": 98,
+     "y": 356,
+     "role": "static",
+     "opacity": 0.502,
+     "blend": "normal",
+     "src": "legs_denim-shorts_denim-pattern.png",
+     "name": "Denim Pattern"
+    },
+    {
+     "x": 90,
+     "y": 351,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "legs_denim-shorts_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "legs:Summer Shorts": {
+   "cat": "legs",
+   "name": "Summer Shorts",
+   "layers": [
+    {
+     "x": 98,
+     "y": 331,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#fdffc3",
+     "shade": "legs_summer-shorts_colour_s.png",
+     "mask": "legs_summer-shorts_colour_m.png",
+     "slot": "legs",
+     "name": "Colour"
+    },
+    {
+     "x": 97,
+     "y": 331,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "legs_summer-shorts_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "feet:Sneakers copy 7": {
+   "cat": "feet",
+   "name": "Sneakers copy 7",
+   "layers": [
+    {
+     "x": 58,
+     "y": 554,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "feet_sneakers-copy-7_base-color.png",
+     "name": "Base Color"
+    },
+    {
+     "x": 60,
+     "y": 554,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#2537ff",
+     "shade": "feet_sneakers-copy-7_detail-colour_s.png",
+     "mask": "feet_sneakers-copy-7_detail-colour_m.png",
+     "slot": "feet",
+     "name": "Detail Colour"
+    },
+    {
+     "x": 58,
+     "y": 548,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "feet_sneakers-copy-7_sneakers-outline.png",
+     "name": "Sneakers Outline"
+    }
+   ]
+  },
+  "feet:Platform Sandals": {
+   "cat": "feet",
+   "name": "Platform Sandals",
+   "layers": [
+    {
+     "x": 61,
+     "y": 563,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#22110f",
+     "shade": "feet_platform-sandals_colour_s.png",
+     "mask": "feet_platform-sandals_colour_m.png",
+     "slot": "feet",
+     "name": "Colour"
+    },
+    {
+     "x": 61,
+     "y": 563,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "feet_platform-sandals_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "head:Headphones": {
+   "cat": "head",
+   "name": "Headphones",
+   "layers": [
+    {
+     "x": 81,
+     "y": 23,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#8ad362",
+     "shade": "head_headphones_colour-2_s.png",
+     "mask": "head_headphones_colour-2_m.png",
+     "slot": "c2",
+     "name": "Colour 2"
+    },
+    {
+     "x": 82,
+     "y": 34,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#323232",
+     "shade": "head_headphones_colour-1_s.png",
+     "mask": "head_headphones_colour-1_m.png",
+     "slot": "c1",
+     "name": "Colour 1"
+    },
+    {
+     "x": 80,
+     "y": 22,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "head_headphones_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "head:Cap": {
+   "cat": "head",
+   "name": "Cap",
+   "layers": [
+    {
+     "x": 102,
+     "y": 28,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#cd0224",
+     "shade": "head_cap_colour-1_s.png",
+     "mask": "head_cap_colour-1_m.png",
+     "slot": "c1",
+     "name": "Colour 1"
+    },
+    {
+     "x": 88,
+     "y": 47,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#525252",
+     "shade": "head_cap_colour-2_s.png",
+     "mask": "head_cap_colour-2_m.png",
+     "slot": "c2",
+     "name": "Colour 2"
+    },
+    {
+     "x": 88,
+     "y": 28,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "head_cap_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "head:Beanie": {
+   "cat": "head",
+   "name": "Beanie",
+   "layers": [
+    {
+     "x": 96,
+     "y": 13,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#011675",
+     "shade": "head_beanie_colour-1_s.png",
+     "mask": "head_beanie_colour-1_m.png",
+     "slot": "c1",
+     "name": "Colour 1"
+    },
+    {
+     "x": 95,
+     "y": 84,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#4d66d8",
+     "shade": "head_beanie_coliur-2_s.png",
+     "mask": "head_beanie_coliur-2_m.png",
+     "slot": "c2",
+     "name": "Coliur 2"
+    },
+    {
+     "x": 94,
+     "y": 12,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "head_beanie_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "eyewear:Retro": {
+   "cat": "eyewear",
+   "name": "Retro",
+   "layers": [
+    {
+     "x": 113,
+     "y": 118,
+     "role": "static",
+     "opacity": 0.8,
+     "blend": "normal",
+     "src": "eyewear_retro_lens.png",
+     "name": "Lens"
+    },
+    {
+     "x": 99,
+     "y": 111,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_retro_frame.png",
+     "name": "Frame"
+    },
+    {
+     "x": 98,
+     "y": 110,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_retro_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "eyewear:Nose Specs": {
+   "cat": "eyewear",
+   "name": "Nose Specs",
+   "layers": [
+    {
+     "x": 124,
+     "y": 127,
+     "role": "static",
+     "opacity": 0.8,
+     "blend": "normal",
+     "src": "eyewear_nose-specs_lens.png",
+     "name": "Lens"
+    },
+    {
+     "x": 152,
+     "y": 138,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_nose-specs_frame.png",
+     "name": "Frame"
+    },
+    {
+     "x": 124,
+     "y": 126,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_nose-specs_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "eyewear:Round Specs": {
+   "cat": "eyewear",
+   "name": "Round Specs",
+   "layers": [
+    {
+     "x": 108,
+     "y": 106,
+     "role": "static",
+     "opacity": 0.8,
+     "blend": "normal",
+     "src": "eyewear_round-specs_lens.png",
+     "name": "Lens"
+    },
+    {
+     "x": 100,
+     "y": 114,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_round-specs_frame.png",
+     "name": "Frame"
+    },
+    {
+     "x": 99,
+     "y": 106,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_round-specs_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "eyewear:Aviators": {
+   "cat": "eyewear",
+   "name": "Aviators",
+   "layers": [
+    {
+     "x": 100,
+     "y": 108,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_aviators_frame.png",
+     "name": "Frame"
+    },
+    {
+     "x": 109,
+     "y": 108,
+     "role": "static",
+     "opacity": 0.8,
+     "blend": "normal",
+     "src": "eyewear_aviators_lens.png",
+     "name": "Lens"
+    },
+    {
+     "x": 99,
+     "y": 107,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "eyewear_aviators_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "facial:Medium Beard": {
+   "cat": "facial",
+   "name": "Medium Beard",
+   "layers": [
+    {
+     "x": 102,
+     "y": 122,
+     "role": "tint",
+     "opacity": 1.0,
+     "blend": "normal",
+     "base": "#261f14",
+     "shade": "facial_medium-beard_colour_s.png",
+     "mask": "facial_medium-beard_colour_m.png",
+     "slot": "hair",
+     "name": "Colour"
+    },
+    {
+     "x": 102,
+     "y": 117,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "facial_medium-beard_beard-copy.png",
+     "name": "Beard copy"
+    }
+   ]
+  },
+  "facial:Tash & Stubble": {
+   "cat": "facial",
+   "name": "Tash & Stubble",
+   "layers": [
+    {
+     "x": 106,
+     "y": 147,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "facial_tash-and-stubble_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "neck:Dagger Necklace": {
+   "cat": "neck",
+   "name": "Dagger Necklace",
+   "layers": [
+    {
+     "x": 129,
+     "y": 206,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "neck_dagger-necklace_colour.png",
+     "name": "Colour"
+    },
+    {
+     "x": 128,
+     "y": 202,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "neck_dagger-necklace_lines.png",
+     "name": "Lines"
+    }
+   ]
+  },
+  "guitar:beginner": {
+   "cat": "guitar",
+   "name": "Beginner guitar",
+   "layers": [
+    {
+     "x": 6,
+     "y": 182,
+     "role": "static",
+     "opacity": 1.0,
+     "blend": "normal",
+     "src": "guitar_beginner.png",
+     "name": "Beginner guitar"
+    }
+   ]
+  }
+ }
+}

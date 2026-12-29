@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Guitarcadia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. Title screen -->
+<section id="title" class="scene">
+  <div class="bg-picks"></div>
+  <div class="bg-map"></div>
+  <div class="title-inner">
+    <img class="logo" src="assets/ui/logo.png" alt="Guitarcadia">
+    <div class="title-actions">
+      <button class="big" id="play">Let's Play</button>
+      <button class="ghost" id="newchar" hidden>Start a new character</button>
+    </div>
+  </div>
+  <p class="version">Prototype V1</p>
+</section>
+
+<!-- 2. Create a character -->
+<section id="creator" class="scene" hidden>
+  <div class="bg-picks slow"></div>
+  <div class="creator">
+    <div class="preview">
+      <div class="podium"></div>
+      <div class="stage-avatar" id="cPreview"></div>
+      <label class="namebox">Your Guitarcadian's name
+        <input id="cName" maxlength="16" autocomplete="off" placeholder="Type a name">
+      </label>
+    </div>
+    <div class="panel options">
+      <h1>Create your Guitarcadian</h1>
+      <nav class="tabs" id="cTabs" role="tablist"></nav>
+      <div class="swatches" id="cSwatches"></div>
+      <div class="row">
+        <button class="ghost" id="cRandom">Surprise me</button>
+        <button class="big" id="cDone">This is me!</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The adventure begins -->
+<section id="cutscene" class="scene" hidden>
+  <div class="spark" id="spark"></div>
+  <p class="story" id="story"></p>
+  <div class="flash" id="flash"></div>
+  <button class="skip ghost" id="skip">Skip</button>
+</section>
+
+<!-- Beginner's Isle -->
+<section id="game" class="scene" hidden>
+  <svg id="map" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-label="First Landing Village on Beginner's Isle"></svg>
+  <div class="hud">
+    <button class="ghost light" id="menuBtn" aria-haspopup="true">Menu</button>
+    <span class="who" id="who"></span>
+  </div>
+  <div class="hint" id="hint" hidden></div>
+  <div class="menu panel" id="menu" hidden>
+    <button id="mEdit">Change my look</button>
+    <button id="mSound">Sound: on</button>
+    <button id="mRestart" class="ghost">Restart the story</button>
+    <button id="mClose" class="ghost">Close</button>
+  </div>
+  <div class="dialog" id="dialog" hidden>
+    <div class="speaker" id="dName"></div>
+    <p id="dText"></p>
+    <div class="choices" id="dChoices"></div>
+  </div>
+</section>
+
+<div class="rotate">Turn your device sideways to play Guitarcadia</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
